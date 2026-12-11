@@ -1,0 +1,458 @@
+:root {
+  --primary: #3b82f6;
+  --bg: #f5f5f5;
+  --text: #1a1a1a;
+  --text-secondary: #666;
+  --border: #e5e5e5;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Map */
+.map-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Top floating bar */
+.top-bar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.day-tabs {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.day-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.day-tab {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.day-tab.active {
+  color: white;
+  border-color: transparent;
+}
+
+.day-tab-all {
+  border-color: var(--border);
+}
+
+.day-tab-all.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: white;
+}
+
+.layer-toggle {
+  position: fixed;
+  right: 12px;
+  top: 40%;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.layer-btn {
+  padding: 10px 0;
+  width: 48px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.layer-btn:last-child {
+  border-bottom: none;
+}
+
+.layer-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Bottom drawer */
+.bottom-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: white;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.1);
+  transition: height 0.3s cubic-bezier(0.2, 0, 0, 1);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-drawer.dragging {
+  transition: none;
+}
+
+.drawer-handle {
+  flex-shrink: 0;
+  padding: 10px 16px 8px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drawer-handle:active {
+  cursor: grabbing;
+}
+
+.handle-bar {
+  width: 36px;
+  height: 4px;
+  background: #d1d5db;
+  border-radius: 2px;
+  margin: 0 auto 8px;
+}
+
+.handle-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 12px 16px;
+}
+
+/* Day group (all mode) */
+.day-group {
+  margin-bottom: 16px;
+}
+
+.day-group-header {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 4px 6px;
+  border-bottom: 2px solid currentColor;
+  margin-bottom: 8px;
+}
+
+/* Day header (single day mode) */
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 10px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+
+.day-header-label {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.day-header-date {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.day-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Location card */
+.location-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 8px;
+  min-height: 56px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.location-card:active {
+  background: #f0f4ff;
+}
+
+@media (hover: hover) {
+  .location-card:hover {
+    background: #f5f7ff;
+  }
+}
+
+.loc-seq {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.loc-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.loc-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.loc-icon {
+  margin-right: 4px;
+}
+
+.loc-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.loc-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* AMap InfoWindow */
+.amap-info-popup {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  min-width: 180px;
+  max-width: 260px;
+  position: relative;
+}
+
+.amap-info-close {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #999;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.amap-info-close:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.amap-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amap-info-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.amap-info-time {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.amap-info-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.amap-nav-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 1.5px solid;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.amap-nav-btn:active {
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  .amap-nav-btn:hover {
+    opacity: 0.8;
+  }
+}
+
+/* Day marker on map */
+.day-marker {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg);
+}
+
+.day-marker-num {
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Desktop layout */
+@media (min-width: 769px) {
+  .top-bar {
+    top: 16px;
+    left: 400px;
+    right: 16px;
+  }
+
+  .layer-toggle {
+    right: 16px;
+    top: 45%;
+  }
+
+  .bottom-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: auto;
+    width: 380px;
+    height: 100% !important;
+    border-radius: 0;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.08);
+    transition: none;
+  }
+
+  .drawer-handle {
+    cursor: default;
+  }
+
+  .handle-bar {
+    display: none;
+  }
+
+  .handle-title {
+    text-align: left;
+    font-size: 16px;
+    padding: 16px 4px 12px;
+  }
+
+  .drawer-content {
+    padding: 4px 16px 16px;
+  }
+
+  .location-card {
+    padding: 14px 8px;
+  }
+
+  .map-container {
+    left: 380px;
+    right: 0;
+    width: auto;
+  }
+}
